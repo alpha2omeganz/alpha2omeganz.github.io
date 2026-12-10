@@ -1,5 +1,3 @@
-import Image
- from "next/image";
 export default function AboutGospel() {
   return (
     <div className="text-sm text-justify">
@@ -20,7 +18,7 @@ export default function AboutGospel() {
       <br/><br/>
       <div className="text-center ml-auto mr-auto">Key Scriptures: <b>John</b> 3:16;  <b>John</b> 14:6;  <b>Romans</b> 5:8;  <b>1 Corinthians</b> 15:1-4;  <b>2 Corinthians</b> 5:17;  <b>Philippians</b> 2:7</div>
       <br/>
-      <Image src="/gospel-story.jpg" className="ml-auto mr-auto" width={480} height={200} alt="The Gospel"/>
+      <img src="/gospel-story.jpg" className="ml-auto mr-auto" width={480} height={200} alt="The Gospel"/>
       <br/>
       <span className="text-lg font-bold">Why do we need the GOSPEL?</span>
       <br/><br/>

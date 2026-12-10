@@ -1,14 +1,11 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from 'next/navigation'
-
 export default function AboutLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const pathname = usePathname();
+  const pathname = window.location.pathname;
   let title = "Why this ministry?"
   if (pathname === "/about/author")
     title = "About the author";

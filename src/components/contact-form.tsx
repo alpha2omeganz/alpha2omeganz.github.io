@@ -1,6 +1,5 @@
 "use client";
-import Script from "next/script";
-import React, { useRef, useState } from 'react'
+import React, { useState } from 'react'
 import ReCAPTCHA from 'react-google-recaptcha'
 
 const ContactForm = () => {
@@ -66,7 +65,6 @@ const ContactForm = () => {
   }
   return (
     <div className="mx-1 mb-2">
-      <Script src="https://www.google.com/recaptcha/api.js" async defer />
       <form className={`${submitted && "hidden"}`} action={endpoint} onSubmit={handleSubmit} method="POST">
         <div className="text-lg">
           <span>Name <span className="text-sm">(required)</span></span>
