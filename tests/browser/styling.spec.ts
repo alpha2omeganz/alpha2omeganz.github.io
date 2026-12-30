@@ -2,7 +2,7 @@
 // To approve an intended change, run `npm run test:browser:update` and commit the new pictures.
 import { Page } from "@playwright/test";
 import { pages } from "../pages";
-import { expect, fillInMessage, test } from "./site";
+import { API, expect, fillInMessage, test } from "./site";
 
 // The book cover behind the pages on a desktop has a fine leather texture, which makes every picture about 1 MB.
 // The home page is compared with the real cover, and the others with a plain one of the same shape.
@@ -35,6 +35,17 @@ test("filled in contact form", async ({ page }) => {
   await fillInMessage(page);
   await page.locator("textarea").blur();
   await expect(page).toHaveScreenshot("contact.png", { fullPage: true });
+});
+
+test("contact form when the message wasn't sent", async ({ page }) => {
+  await page.route(API, route => route.fulfill({ status: 500 }));
+  await open(page, "/contact", "Email Address");
+  await fillInMessage(page);
+  await page.getByRole("button", { name: "I'm not a robot" }).click();
+  await page.getByRole("button", { name: "Send" }).click();
+  await expect(page.getByRole("alert")).toContainText("your message wasn't sent");
+  await page.mouse.move(0, 0);
+  await expect(page.locator("form")).toHaveScreenshot("contact-not-sent.png");
 });
 
 test("page that doesn't exist", async ({ page }) => {

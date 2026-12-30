@@ -24,7 +24,9 @@ const recaptchaScript = `
       container.append(box);
       return 0;
     },
-    reset: () => {},
+    reset: () => {
+      document.querySelector("form button").textContent = "I'm not a robot";
+    },
   };
   // Like the real script, this says it is ready only after it has finished loading.
   const ready = new URL(document.currentScript.src).searchParams.get("onload");
@@ -61,12 +63,11 @@ export const test = base.extend<{ page: Page }>({
 });
 
 export async function fillInMessage(page: Page) {
-  const [firstName, lastName, subject] = await page.locator('input[type="text"]').all();
-  await firstName.fill("Ada");
-  await lastName.fill("Reader");
-  await page.locator('input[type="email"]').fill("ada@example.com");
-  await subject.fill("A question");
-  await page.locator("textarea").fill("Where can I find the Sigma series?");
+  await page.getByLabel("First Name").fill("Ada");
+  await page.getByLabel("Last Name").fill("Reader");
+  await page.getByLabel("Email Address").fill("ada@example.com");
+  await page.getByLabel("Subject").fill("A question");
+  await page.getByLabel("Message").fill("Where can I find the Sigma series?");
 }
 
 export { expect };
