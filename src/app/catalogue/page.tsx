@@ -1,15 +1,16 @@
-export default function About() {
+export default function Catalogue() {
   const baseUrl = "https://api.alpha2omega.nz/resources";
   return (
     <div className="text-sm">
+      <h1 className="sr-only">Catalogue</h1>
       <div className="text-sm text-center lg:w-148 lg:mx-auto lg:-mt-18 lg:mb-5">
         The books are organised in categories based on subject and depth of study.  The Beta series will be released soon. They are in the final stages of preparation. Most of the titles in the Sigma series are published. Others are in their final publishing stages.
       </div>
       <div className="grid grid-cols-2 mt-2 mx-1">
         <div>
-          <p>
+          <h2>
             <b>ALPHA</b> series (12, A5)
-          </p>
+          </h2>
           <span className="italics text-xs">introductory topics</span>
           <ul className="list-disc ml-6">
             <li><a className="underline" href={`${baseUrl}/ALPHA - God`}>God</a></li>
@@ -27,9 +28,9 @@ export default function About() {
           </ul>
           <br />
 
-          <p>
+          <h2>
             <b>BETA</b> series (10, A4)
-          </p>
+          </h2>
           <span className="italics text-xs">comprehensive scientific investigations</span>
           <ul className="list-disc ml-6">
             <li><a className="underline" href={`${baseUrl}/BETA - Time`}>Time</a></li>
@@ -45,9 +46,9 @@ export default function About() {
           </ul>
           <br />
           
-          <p>
+          <h2>
             <b>GAMMA</b> series (2, A5)
-          </p>
+          </h2>
           <span className="italics text-xs">critical analysis</span>
           <ul className="list-disc ml-6">
             <li>Evolutionary Assumptions Investigated</li>
@@ -55,9 +56,9 @@ export default function About() {
           </ul>
           <br />
 
-          <p>
+          <h2>
             <b>DELTA</b> series (7, A5)
-          </p>
+          </h2>
           <span className="italics text-xs">Bible studies</span>
           <ul className="list-disc ml-6">
             <li><a className="underline" href={`${baseUrl}/DELTA - Creation`}>Creation</a></li>
@@ -79,9 +80,9 @@ export default function About() {
           </ul>          
         </div>
         <div className="col-start-2">
-          <p>
+          <h2>
             <b>MU</b> series
-          </p>
+          </h2>
           <ul className="list-disc ml-6">
             <li><a className="underline" href={`${baseUrl}/MU - Above The Treeline`}>Above the Treeline</a></li>
             <li><a className="underline" href={`${baseUrl}/MU - Arthurs Pass`}>Arthur&apos;s Pass</a></li>
@@ -109,9 +110,9 @@ export default function About() {
             <li><a className="underline" href={`${baseUrl}/MU - Whanganui River`}>Whanganui River</a></li>
           </ul>
           <br />
-          <p>
+          <h2>
             <b>SIGMA</b> series (12, A5)
-          </p>
+          </h2>
           <span className="italics text-xs">regional field guides</span>
           <ul className="list-disc ml-6">
             <li><a className="underline" href={`${baseUrl}/SIGMA - Northland and Northern Islands`}>Northland and Northern Islands</a></li>
@@ -129,9 +130,9 @@ export default function About() {
           </ul>
           <br />
 
-          <p>
+          <h2>
             <b>PSI</b> series (8, A5)
-          </p>
+          </h2>
           <span className="italics text-xs">studies of comparitive religions</span>
           <ul className="list-disc ml-6">
             <li><a className="underline" href={`${baseUrl}/PSI - God - infinite and intimate`}>God - infinite and intimate</a></li>
@@ -147,9 +148,9 @@ export default function About() {
           </ul>
           <br />
 
-          <p>
+          <h2>
             <b>OMEGA</b> series (6, A5)
-          </p>
+          </h2>
           <span className="italics text-xs">Church history and end times</span>
           <ul className="list-disc ml-6">
             <li><a className="underline" href={`${baseUrl}/OMEGA - His Church of the Old Testament`}>His Church of the Old Testament</a></li>

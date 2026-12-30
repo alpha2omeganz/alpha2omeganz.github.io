@@ -1,49 +1,26 @@
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import AboutLayout from "@/app/about/layout";
-import AboutAuthor from "@/app/about/author/page";
-import AboutGospel from "@/app/about/gospel/page";
-import AboutMinistry from "@/app/about/ministry/page";
-import AboutSeries from "@/app/about/series/page";
-import HomePage from "@/app/page";
-import CataloguePage from "@/app/catalogue/page";
-import ContactPage from "@/app/contact/page";
-import NotFoundPage from "@/app/not-found";
-import RootLayout from "@/app/layout";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import App from "@/app/app";
+import { findPage } from "@/routes/pages";
 import "./app/globals.css";
-
-function App() {
-  const path = window.location.pathname.replace(/\/+$/, "") || "/";
-  let page;
-
-  if (path === "/") {
-    page = <HomePage />;
-  } else if (path === "/catalogue") {
-    page = <CataloguePage />;
-  } else if (path === "/contact") {
-    page = <ContactPage />;
-  } else if (path === "/about/ministry") {
-    page = <AboutLayout><AboutMinistry /></AboutLayout>;
-  } else if (path === "/about/series") {
-    page = <AboutLayout><AboutSeries /></AboutLayout>;
-  } else if (path === "/about/gospel") {
-    page = <AboutLayout><AboutGospel /></AboutLayout>;
-  } else if (path === "/about/author") {
-    page = <AboutLayout><AboutAuthor /></AboutLayout>;
-  } else {
-    page = <NotFoundPage />;
-  }
-
-  return <RootLayout>{page}</RootLayout>;
-}
 
 const rootElement = document.getElementById("root");
 if (!rootElement) {
   throw new Error("Missing root element");
 }
 
-createRoot(rootElement).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+const { pathname, search, hash } = window.location;
+const path = pathname.replace(/\/+$|\.html$/, "").replace(/\/index$/, "") || "/";
+
+if (path !== pathname && findPage(path)) {
+  // Each page has one address, such as /catalogue, so this sends a visitor of /catalogue/ or /catalogue.html there.
+  window.location.replace(path + search + hash);
+} else {
+  const app = <StrictMode><App path={path} /></StrictMode>;
+  // The build has already drawn each page into its file. Only the development server and 404.html start empty.
+  if (rootElement.hasChildNodes()) {
+    hydrateRoot(rootElement, app);
+  } else {
+    createRoot(rootElement).render(app);
+  }
+}

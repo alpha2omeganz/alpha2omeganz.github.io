@@ -4,7 +4,9 @@ import { API, expect, fillInMessage, test } from "./site";
 
 for (const { name, path, text } of pages) {
   test(`the ${name} page opens at its own address, with every picture`, async ({ page }) => {
-    await page.goto(path);
+    const response = await page.goto(path);
+    // GitHub Pages can show a page and still tell Google that it doesn't exist.
+    expect(response?.status()).toBe(200);
     await expect(page.getByText(text).first()).toBeVisible();
 
     const images = page.locator("img");
@@ -15,10 +17,48 @@ for (const { name, path, text } of pages) {
   });
 }
 
+test("each page's words, title and description are there before any script runs", async ({ request }) => {
+  const titles = new Set<string>();
+  for (const { path, text } of pages) {
+    const html = await (await request.get(path)).text();
+    expect(html).toContain(text);
+    expect(html).toContain(`<link rel="canonical" href="https://alpha2omega.nz${path}" />`);
+    expect(html).toMatch(/<meta name="description" content="[^"]{50,}" \/>/);
+    titles.add(html.match(/<title>(.+)<\/title>/)![1]);
+  }
+  expect(titles.size).toBe(pages.length);
+});
+
+test("the site map lists every page, and robots.txt says where it is", async ({ request }) => {
+  const robots = await (await request.get("/robots.txt")).text();
+  expect(robots).toContain("Sitemap: https://alpha2omega.nz/sitemap.xml");
+  expect(robots).not.toContain("Disallow");
+
+  const siteMap = await request.get("/sitemap.xml");
+  expect(siteMap.status()).toBe(200);
+  const listed = Array.from((await siteMap.text()).matchAll(/<loc>https:\/\/alpha2omega\.nz([^<]+)<\/loc>/g), ([, path]) => path);
+  expect(listed.sort()).toEqual(pages.map(({ path }) => path).sort());
+});
+
+for (const [address, path, title] of [
+  ["/catalogue/", "/catalogue", "Catalogue of free Christian books | Alpha2Omega"],
+  ["/about/author.html", "/about/author", "About the author, Peter Dennis | Alpha2Omega"],
+  ["/index", "/", "Alpha2Omega | Free Christian books from New Zealand"],
+  ["/index.html", "/", "Alpha2Omega | Free Christian books from New Zealand"],
+]) {
+  test(`${address} leads to ${path}`, async ({ page }) => {
+    await page.goto(address);
+    await expect(page).toHaveURL(path);
+    await expect(page).toHaveTitle(title);
+    await expect(page.getByText("404 - Page Not Found")).toBeHidden();
+  });
+}
+
 test("an address that doesn't exist says so", async ({ page }) => {
   const response = await page.goto("/no-such-page");
   expect(response?.status()).toBe(404);
   await expect(page.getByText("404 - Page Not Found")).toBeVisible();
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
 });
 
 test("the menu opens each page", async ({ page, isMobile }) => {
@@ -64,6 +104,25 @@ test("a visitor can send a message", async ({ page }) => {
     message: "Where can I find the Sigma series?",
     recaptcha: "token for 6Lc0jhwqAAAAABLh_I3tv2wqjqCIZMAVHu5_NPTZ",
   });
+});
+
+test("keeps what a visitor types before the page's script has loaded", async ({ page }) => {
+  let load = () => {};
+  const loaded = new Promise<void>(resolve => { load = resolve; });
+  await page.route("**/assets/*.js", async route => {
+    await loaded;
+    await route.continue();
+  });
+  await page.goto("/contact", { waitUntil: "commit" });
+  await page.getByLabel("First Name").fill("Ada");
+  await page.getByLabel("Message").fill("Hello there");
+
+  load();
+  await expect(page.getByRole("button", { name: "I'm not a robot" })).toBeVisible();
+  await page.getByLabel("Last Name").fill("Reader");
+  await expect(page.getByLabel("First Name")).toHaveValue("Ada");
+  await expect(page.getByLabel("Message")).toHaveValue("Hello there");
+  await expect(page.getByText("Characters left: 1013")).toBeVisible();
 });
 
 test("a message can't be sent until the required fields are filled in", async ({ page }) => {

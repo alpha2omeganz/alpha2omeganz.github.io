@@ -1,6 +1,6 @@
 # Alpha2Omega
 
-This is the website alpha2omega.nz, a React client-rendered application built with [Vite](https://vite.dev/).
+This is the website alpha2omega.nz, built with React and [Vite](https://vite.dev/).
 
 ## Development
 
@@ -13,7 +13,11 @@ This is the website alpha2omega.nz, a React client-rendered application built wi
 - `npm run test:browser` builds the site, then runs the browser and visual tests. It needs [Docker](https://docs.docker.com/get-docker/).
 - `npm run test:browser:update` does the same, and approves how the site looks now.
 
-The `404.html` that the build makes is a copy of the home page, which allows the other pages to load directly.
+## Pages and search engines
+
+`src/routes/pages.tsx` lists every page, with the title and description that Google shows for it. For each one, the build (`scripts/prerender.mjs`) writes an HTML file that already holds the page's words, so that search engines can read it, and adds the page to `sitemap.xml`. GitHub Pages shows `catalogue.html` at `/catalogue`.
+
+To add a page, add it to that list, to the two menus (`src/components/header.tsx` and `src/routes/mobile-routes.ts`) and to `tests/pages.ts`. Then run `npm run test:browser:update` to make its approved pictures.
 
 ## Publishing
 
@@ -27,7 +31,7 @@ A push to `main` runs every test. If they all pass, the site that was tested is 
 - **Browser tests** (`tests/browser/journeys.spec.ts`) use the built site as a visitor would, on a desktop and a mobile screen size.
 - **Visual tests** (`tests/browser/styling.spec.ts`) compare each page with an approved picture in `tests/browser/screenshots`.
 
-No test contacts the live API or reCAPTCHA, so they don't check that a book's file exists. `scripts/pages-server.mjs` serves the built site to the browser tests by GitHub Pages' rules.
+No test contacts the live API or reCAPTCHA, so they don't check that a book's file exists. They do check what search engines see: that each page is found at its own address, with its own title, before any script runs. `scripts/pages-server.mjs` serves the built site to the browser tests by GitHub Pages' rules.
 
 ### When a visual test fails
 

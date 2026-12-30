@@ -1,5 +1,5 @@
 "use client";
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import ReCAPTCHA from 'react-google-recaptcha'
 
 const endpoint = 'https://api.alpha2omega.nz/contactus'
@@ -26,6 +26,10 @@ const ContactForm = () => {
   const [problem, setProblem] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+
+  // A visitor can start typing before this script has loaded.
+  const messageRef = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => setMessageLength(messageRef.current?.value.length ?? 0), []);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -95,7 +99,7 @@ const ContactForm = () => {
         <label htmlFor="subject" className="block text-lg mt-2">Subject {required}</label>
         <input id="subject" name="subject" type="text" className={`${inputClass} h-9 lg:w-96 w-80`} maxLength={maxTextLength} required/><br/>
         <label htmlFor="message" className="block text-lg mt-2">Message {required}</label>
-        <textarea id="message" name="message" rows={3} className={`${inputClass} lg:w-96 w-80 block`} onChange={(e) => setMessageLength(e.target.value.length)} maxLength={maxTextLength} aria-describedby="message-length" required></textarea>
+        <textarea ref={messageRef} id="message" name="message" rows={3} className={`${inputClass} lg:w-96 w-80 block`} onChange={(e) => setMessageLength(e.target.value.length)} maxLength={maxTextLength} aria-describedby="message-length" required></textarea>
         <div id="message-length" className="text-xs mb-1">Characters left: {maxTextLength - messageLength}</div>
         <div className="grid grid-cols-[auto_auto] w-min mt-1">
           <ReCAPTCHA ref={recaptchaRef} className="col-start-1 mr-0" sitekey="6Lc0jhwqAAAAABLh_I3tv2wqjqCIZMAVHu5_NPTZ" onChange={setRecaptcha} />

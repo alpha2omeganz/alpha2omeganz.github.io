@@ -28,8 +28,8 @@ describe("the catalogue", () => {
 
   it("files each book under its own series", () => {
     for (const heading of screen.getAllByText(/^[A-Z]+$/, { selector: "b" })) {
-      const list = heading.closest("p")!.parentElement!.querySelectorAll("ul");
-      const books = Array.from(list).find(ul => heading.closest("p")!.compareDocumentPosition(ul) & Node.DOCUMENT_POSITION_FOLLOWING)!;
+      const list = heading.closest("h2")!.parentElement!.querySelectorAll("ul");
+      const books = Array.from(list).find(ul => heading.closest("h2")!.compareDocumentPosition(ul) & Node.DOCUMENT_POSITION_FOLLOWING)!;
       const files = Array.from(books.querySelectorAll("a"), book => decodeURIComponent(book.getAttribute("href")!).split("/").pop()!);
       expect(files.length).toBeGreaterThan(0);
       for (const file of files) {

@@ -1,7 +1,7 @@
 export default function AboutGospel() {
   return (
     <div className="text-sm text-justify">
-      <span className="text-lg font-bold">The GOSPEL is ....</span>
+      <h2 className="inline text-lg font-bold">The GOSPEL is ....</h2>
       <br/><br/>
       God loves us and He has given us the capacity to love Him. He designed and created us to have a two-way
       relationship with Him. However, we have sin, failure and shame in our lives which prevent us from realising that
@@ -20,7 +20,7 @@ export default function AboutGospel() {
       <br/>
       <img src="/gospel-story.jpg" className="ml-auto mr-auto" width={480} height={200} alt="The Gospel"/>
       <br/>
-      <span className="text-lg font-bold">Why do we need the GOSPEL?</span>
+      <h2 className="inline text-lg font-bold">Why do we need the GOSPEL?</h2>
       <br/><br/>
       The Gospel starts in Genesis 2. This was where Adam and Eve were created in God&apos;s likeness, as human
       representatives of God on Earth. They walked in relationship with Jesus (YHWH) in the Garden of Eden on a daily
@@ -34,13 +34,13 @@ export default function AboutGospel() {
       <br/><br/>
       <div className="text-center ml-auto mr-auto">Key Scriptures: <b>Genesis</b> 2 and 3;  <b>Romans</b> 3:23;  <b>Romans</b> 5:12;  <b>Romans</b> 6:23;  <b>1 John</b> 1:7-9</div>
       <br/>
-      <span className="text-lg font-bold">The Importance of the Gospel</span>
+      <h2 className="inline text-lg font-bold">The Importance of the Gospel</h2>
       <br/><br/>
       God gives us a second chance, despite our weaknesses. He wants to put all the broken pieces in our life together and make something new, something of value, and something beautiful. He takes away our guilt, shame, depression, and our insecurities. He then gives us hope, joy and peace, to a depth that cannot be found in temporary pleasures. We can now have full assurance of going to Heaven when we&apos;ve finished this life, and being with God for eternity. We were made for Heaven, that is what we earnestly yearn for: love and acceptance and a place we can call home.
       <br/><br/>
       <div className="text-center ml-auto mr-auto">Key Scriptures: <b>Genesis</b> 3:15;  <b>Nehemiah</b> 8:10;  <b>Psalm</b> 103:12;  <b>Isaiah</b> 1:18;  <b>Romans</b> 6:22;  <b>Hebrews</b> 12:14</div>
       <br/>
-      <span className="text-lg font-bold">Where to from here?</span>
+      <h2 className="inline text-lg font-bold">Where to from here?</h2>
       <br/><br/>
       Once we have made that decision to ask Jesus to remove our sin and give us His Holy Spirit as a promise of our salvation, we need to make the decision to want to be like Jesus. We can&apos;t do this in our own strength – we need to ask Him to change us to make us more like Him. 
       <br/><br/>
