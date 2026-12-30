@@ -97,15 +97,15 @@ const ContactForm = () => {
         <label htmlFor="email" className="block text-lg mt-2">Email Address {required}</label>
         <input id="email" name="email" type="email" autoComplete="email" className={`${inputClass} h-9 w-72`} maxLength={maxNameLength} required/><br/>
         <label htmlFor="subject" className="block text-lg mt-2">Subject {required}</label>
-        <input id="subject" name="subject" type="text" className={`${inputClass} h-9 lg:w-96 w-80`} maxLength={maxTextLength} required/><br/>
+        <input id="subject" name="subject" type="text" className={`${inputClass} h-9 lg:w-96 w-80 max-w-full`} maxLength={maxTextLength} required/><br/>
         <label htmlFor="message" className="block text-lg mt-2">Message {required}</label>
-        <textarea ref={messageRef} id="message" name="message" rows={3} className={`${inputClass} lg:w-96 w-80 block`} onChange={(e) => setMessageLength(e.target.value.length)} maxLength={maxTextLength} aria-describedby="message-length" required></textarea>
+        <textarea ref={messageRef} id="message" name="message" rows={3} className={`${inputClass} lg:w-96 w-80 max-w-full block`} onChange={(e) => setMessageLength(e.target.value.length)} maxLength={maxTextLength} aria-describedby="message-length" required></textarea>
         <div id="message-length" className="text-xs mb-1">Characters left: {maxTextLength - messageLength}</div>
         <div className="grid grid-cols-[auto_auto] w-min mt-1">
           <ReCAPTCHA ref={recaptchaRef} className="col-start-1 mr-0" sitekey="6Lc0jhwqAAAAABLh_I3tv2wqjqCIZMAVHu5_NPTZ" onChange={setRecaptcha} />
           <span className={`col-start-2 text-2xl text-red-600 text-left ${recaptcha ? "hidden" : ""} block`}>*</span>
         </div>
-        <div role="alert" className="text-red-800 lg:w-96 w-80">{problem}</div>
+        <div role="alert" className="text-red-800 lg:w-96 w-80 max-w-full">{problem}</div>
         <button type="submit" className="clear-both border border-black bg-white px-2 py-1 rounded mt-1 hover:bg-yellow-50 disabled:bg-gray-300" disabled={!recaptcha || submitting}>{submitting ? "Sending..." : "Send"}</button>
       </form>
       <div role="status" className="mt-2 text-lg">

@@ -48,7 +48,7 @@ export default function Header({ path }: { path: string }) {
       </div>}
       {isAboutAuthorPage && 
       <div className="lg:block hidden">
-        <img src="/peter-at-pinatubo.jpg" className="mt-2" width={300} height={180} alt="Peter Dennis at Pinotubo, 2024" />
+        <img src="/peter-at-pinatubo.jpg" className="mt-2" width={300} height={180} alt="Peter Dennis at Pinatubo, 2024" />
         <span className="absolute text-[0.6rem] font-bold text-white ml-32 -mt-7">Peter Dennis</span>
         <span className="absolute text-[0.6rem] text-white ml-32 -mt-4">Pinatubo, 2024</span>
       </div>}

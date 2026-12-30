@@ -19,6 +19,8 @@ describe("the catalogue", () => {
     expect(books.length).toBeGreaterThan(50);
     for (const book of books) {
       expect(book.textContent!.trim()).not.toBe("");
+      // Spaces in an address have to be written as %20.
+      expect(book.getAttribute("href")).not.toMatch(/\s/);
       // The address ends with the name of the book's file, without ".pdf".
       expect(decodeURIComponent(book.getAttribute("href")!))
         .toMatch(/^https:\/\/api\.alpha2omega\.nz\/resources\/[A-Za-z0-9-]+( [A-Za-z0-9-]+)*$/);

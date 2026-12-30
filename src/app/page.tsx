@@ -3,7 +3,7 @@ export default function Home() {
     <div className="mx-2">
       <h1 className="sr-only">Alpha2Omega</h1>
       <div className="lg:text-xl text-md text-center">
-        Those from among you will rebuild the ancient ruins;
+        Those from among you will rebuild the ancient ruins;{' '}
         <br className="lg:block hidden"/>
         You will raise up the age-old foundations.
       </div>

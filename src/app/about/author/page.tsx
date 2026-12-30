@@ -18,10 +18,10 @@ export default function AboutAuthor() {
           <br /><br />
         </div>
         <div className="lg:ml-5">
-          <img src="/peter-1.jpg" className="pr-1" width={240} height={200} alt="Alpha series"/>
-          <img src="/peter-2.jpg" className="mt-2" width={240} height={200} alt="Beta series"/>
-          <img src="/peter-3.jpg" className="pr-1 mt-2 lg:float-start" width={130} height={200} alt="Delta series"/>
-          <img src="/peter-4.jpg" className="mt-2 lg:float-end" width={140} height={200} alt="Psi series"/>
+          <img src="/peter-1.jpg" className="pr-1" width={240} height={131} alt="Peter Dennis beside a boulder, with a volcano behind"/>
+          <img src="/peter-2.jpg" className="mt-2" width={240} height={161} alt="Peter Dennis beside a green lake"/>
+          <img src="/peter-3.jpg" className="pr-1 mt-2 lg:float-start" width={130} height={213} alt="Peter Dennis outdoors with a group"/>
+          <img src="/peter-4.jpg" className="mt-2 lg:float-end" width={140} height={184} alt="Peter Dennis among prayer flags on a snowy mountain pass in China"/>
         </div>
       </div>
     </div>

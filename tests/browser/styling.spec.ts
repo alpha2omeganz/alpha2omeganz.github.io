@@ -10,7 +10,7 @@ const plainCover = '<svg xmlns="http://www.w3.org/2000/svg" width="575" height="
 
 async function open(page: Page, path: string, text: string) {
   if (path !== "/") {
-    await page.route("**/bible-plain-cover-cropped.png", route => route.fulfill({ contentType: "image/svg+xml", body: plainCover }));
+    await page.route("**/bible-cover.webp", route => route.fulfill({ contentType: "image/svg+xml", body: plainCover }));
   }
   await page.goto(path);
   await expect(page.getByText(text).first()).toBeVisible();
