@@ -2,18 +2,17 @@
 
 import HamburgerNav from "./hamburger-nav";
 
-export default function Header() {
-  const pathname = window.location.pathname;
+export default function Header({ path }: { path: string }) {
   const navLinkClass = "inline-block transition-transform duration-0 hover:scale-[1.03]";
   const maybeApplyActiveStyle = (linkPath: string) =>
-    (pathname.includes(linkPath) && linkPath !== "/") ||
-    (pathname === linkPath) ? 'font-semibold' : '';
+    (path.includes(linkPath) && linkPath !== "/") ||
+    (path === linkPath) ? 'font-semibold' : '';
 
-  const isAboutPage = pathname.includes("/about");
-  const isAboutGospelPage = pathname.includes("/about/gospel");
-  const isAboutMinistryPage = pathname.includes("/about/ministry");
-  const isAboutSeriesPage = pathname.includes("/about/series");
-  const isAboutAuthorPage = pathname.includes("/about/author");
+  const isAboutPage = path.includes("/about");
+  const isAboutGospelPage = path.includes("/about/gospel");
+  const isAboutMinistryPage = path.includes("/about/ministry");
+  const isAboutSeriesPage = path.includes("/about/series");
+  const isAboutAuthorPage = path.includes("/about/author");
 
   return (
     <div className="flex align-middle">

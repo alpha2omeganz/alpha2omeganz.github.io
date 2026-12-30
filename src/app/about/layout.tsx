@@ -1,22 +1,13 @@
-"use client";
-
 export default function AboutLayout({
   children,
+  title,
 }: Readonly<{
   children: React.ReactNode;
+  title: string;
 }>) {
-  const pathname = window.location.pathname;
-  let title = "Why this ministry?"
-  if (pathname === "/about/author")
-    title = "About the author";
-  else if (pathname === "/about/series")
-    title = "About the publication series";
-  else if (pathname === "/about/gospel")
-    title = "The Gospel = Good News";  
-
   return (
     <div className="mx-1">
-      <div className="text-center text-2xl lg:-mt-12 lg:mb-12">{title}</div>
+      <h1 className="text-center text-2xl lg:-mt-12 lg:mb-12">{title}</h1>
       {children}
     </div>
   );

@@ -41,6 +41,12 @@ export const test = base.extend<{ page: Page }>({
   page: async ({ page, baseURL }, run) => {
     const problems: Array<string> = [];
     page.on("pageerror", error => problems.push(`Error on the page: ${error.message}`));
+    // React reports a page that differs from the one that the build drew as an error in the console.
+    page.on("console", message => {
+      if (message.type() === "error" && message.text().includes("React")) {
+        problems.push(message.text());
+      }
+    });
 
     await page.route(url => url.origin !== baseURL, route => {
       const url = new URL(route.request().url());

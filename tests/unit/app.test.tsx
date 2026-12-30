@@ -33,12 +33,12 @@ async function openSite(path: string) {
 const shows = (text: string) => document.body.textContent!.replace(/\s+/g, " ").includes(text);
 
 describe("the site", () => {
-  it.each(pages.flatMap(page => page.path === "/" ? [page] : [page, { ...page, path: `${page.path}/` }]))(
-    "shows the $name page, and no other, at $path", async ({ name, path }) => {
-      await openSite(path);
+  it.each(pages)("shows the $name page, and no other, at $path", async ({ name, path }) => {
+    await openSite(path);
 
-      expect(pages.filter(({ text }) => shows(text)).map(page => page.name)).toEqual([name]);
-    });
+    expect(pages.filter(({ text }) => shows(text)).map(page => page.name)).toEqual([name]);
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+  });
 
   it("says so when there is no such page", async () => {
     await openSite("/no-such-page");

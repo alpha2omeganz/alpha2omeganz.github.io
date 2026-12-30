@@ -1,6 +1,7 @@
 export default function Home() {
   return (
     <div className="mx-2">
+      <h1 className="sr-only">Alpha2Omega</h1>
       <div className="lg:text-xl text-md text-center">
         Those from among you will rebuild the ancient ruins;
         <br className="lg:block hidden"/>
