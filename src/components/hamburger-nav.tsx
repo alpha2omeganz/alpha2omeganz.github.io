@@ -14,7 +14,7 @@ export default function HamburgerNav() {
   return (
     <div ref={ref} className={`lg:hidden ml-auto mr-0 w-[55%] ${isOpen && "bg-[rgb(206,200,183)] bg-no-repeat bg-cover"}`}>
       <div className="ml-auto mr-0 w-12 h-12">
-        <Hamburger toggled={isOpen} size={20} toggle={setOpen} />
+        <Hamburger toggled={isOpen} size={20} toggle={setOpen} label="Menu" />
       </div>
       <AnimatePresence>
         {isOpen && (
