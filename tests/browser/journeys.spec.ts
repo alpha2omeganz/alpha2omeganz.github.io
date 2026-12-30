@@ -1,3 +1,4 @@
+import { Route } from "@playwright/test";
 import { pages } from "../pages";
 import { API, expect, fillInMessage, test } from "./site";
 
@@ -71,6 +72,32 @@ test("a message can't be sent until the required fields are filled in", async ({
   await page.getByRole("button", { name: "Send" }).click();
 
   // Any request to the API would fail the test, because nothing stands in for it here.
-  await expect(page.locator('input[type="text"]').first()).toBeFocused();
+  await expect(page.getByLabel("First Name")).toBeFocused();
   await expect(page.getByRole("button", { name: "Send" })).toBeEnabled();
 });
+
+for (const [problem, warning, fail] of [
+  ["the API answers with an error", "Sorry, your message wasn't sent.", route => route.fulfill({
+    status: 500,
+    json: { message: "Internal Server Error" },
+    headers: { "access-control-allow-origin": "*" },
+  })],
+  ["the API can't be reached", "Sorry, we couldn't confirm that your message was sent.", route => route.abort()],
+] satisfies Array<[string, string, (route: Route) => Promise<void>]>) {
+  test(`a visitor is told when ${problem}, and can try again`, async ({ page }) => {
+    await page.route(API, fail);
+    await page.goto("/contact");
+    await fillInMessage(page);
+    await page.getByRole("button", { name: "I'm not a robot" }).click();
+    await page.getByRole("button", { name: "Send" }).click();
+
+    await expect(page.getByRole("alert")).toContainText(warning);
+    await expect(page.getByText("Thank you. Your message has been sent.")).toBeHidden();
+    await expect(page.getByLabel("Message")).toHaveValue("Where can I find the Sigma series?");
+
+    await page.route(API, route => route.fulfill({ json: {}, headers: { "access-control-allow-origin": "*" } }));
+    await page.getByRole("button", { name: "I'm not a robot" }).click();
+    await page.getByRole("button", { name: "Send" }).click();
+    await expect(page.getByText("Thank you. Your message has been sent.")).toBeVisible();
+  });
+}
