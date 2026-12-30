@@ -8,6 +8,8 @@
 
 # testing
 /coverage
+/playwright-report/
+/test-results/
 
 # Next.js build cache (may remain locally from earlier builds)
 /.next/
