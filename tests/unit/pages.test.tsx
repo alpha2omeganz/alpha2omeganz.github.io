@@ -50,6 +50,11 @@ describe("the files that the build makes", () => {
     expect(JSON.parse(data!.textContent!)).toMatchObject({ "@type": "WebSite", name: "Alpha2Omega", url: "https://alpha2omega.nz/" });
   });
 
+  it("draws the contact page as the live site shows it, not as staging does", () => {
+    expect(files["contact.html"]).toContain("Characters left");
+    expect(files["contact.html"]).not.toContain("test copy");
+  });
+
   it("keeps the page for wrong addresses out of Google, and empty until its script runs", () => {
     const page = parse(files["404.html"]);
     expect(meta(page, "robots")).toBe("noindex");

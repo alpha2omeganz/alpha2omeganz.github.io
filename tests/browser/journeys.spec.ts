@@ -1,6 +1,6 @@
 import { Route } from "@playwright/test";
 import { pages } from "../pages";
-import { API, expect, fillInMessage, test } from "./site";
+import { API, expect, fillInMessage, LIVE, test } from "./site";
 
 for (const { name, path, text } of pages) {
   test(`the ${name} page opens at its own address, with every picture`, async ({ page }) => {
@@ -88,7 +88,7 @@ test("a visitor can send a message", async ({ page }) => {
     message = route.request().postDataJSON();
     await route.fulfill({ json: { message: "ok" }, headers: { "access-control-allow-origin": "*" } });
   });
-  await page.goto("/contact");
+  await page.goto(`${LIVE}/contact`);
   await fillInMessage(page);
   await expect(page.getByRole("button", { name: "Send" })).toBeDisabled();
   await page.getByRole("button", { name: "I'm not a robot" }).click();
@@ -111,9 +111,9 @@ test("keeps what a visitor types before the page's script has loaded", async ({ 
   const loaded = new Promise<void>(resolve => { load = resolve; });
   await page.route("**/assets/*.js", async route => {
     await loaded;
-    await route.continue();
+    await route.fallback();
   });
-  await page.goto("/contact", { waitUntil: "commit" });
+  await page.goto(`${LIVE}/contact`, { waitUntil: "commit" });
   await page.getByLabel("First Name").fill("Ada");
   await page.getByLabel("Message").fill("Hello there");
 
@@ -125,8 +125,15 @@ test("keeps what a visitor types before the page's script has loaded", async ({ 
   await expect(page.getByText("Characters left: 1013")).toBeVisible();
 });
 
+test("staging can't send a message to the ministry", async ({ page }) => {
+  await page.goto("https://staging.alpha2omega.nz/contact");
+  await expect(page.getByText("This is a test copy of the website, so it can't send messages.")).toBeVisible();
+  await fillInMessage(page);
+  await expect(page.getByRole("button", { name: "Send" })).toBeDisabled();
+});
+
 test("a message can't be sent until the required fields are filled in", async ({ page }) => {
-  await page.goto("/contact");
+  await page.goto(`${LIVE}/contact`);
   await page.getByRole("button", { name: "I'm not a robot" }).click();
   await page.getByRole("button", { name: "Send" }).click();
 
@@ -145,7 +152,7 @@ for (const [problem, warning, fail] of [
 ] satisfies Array<[string, string, (route: Route) => Promise<void>]>) {
   test(`a visitor is told when ${problem}, and can try again`, async ({ page }) => {
     await page.route(API, fail);
-    await page.goto("/contact");
+    await page.goto(`${LIVE}/contact`);
     await fillInMessage(page);
     await page.getByRole("button", { name: "I'm not a robot" }).click();
     await page.getByRole("button", { name: "Send" }).click();
