@@ -1,3 +1,4 @@
+// @vitest-environment-options { "url": "https://alpha2omega.nz/contact" }
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import ContactForm from "@/components/contact-form";

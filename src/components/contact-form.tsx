@@ -1,8 +1,8 @@
 "use client";
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import ReCAPTCHA from 'react-google-recaptcha'
+import { getContactSettings } from '@/utilities/get-settings'
 
-const endpoint = 'https://api.alpha2omega.nz/contactus'
 const maxNameLength = 256;
 const maxTextLength = 1024;
 const secondsToWait = 30;
@@ -19,7 +19,12 @@ const fields = [
 const inputClass = "form-control p-1 bg-white border-2 border-slate-300";
 const required = <span className="text-sm">(required)</span>;
 
+const neverChanges = () => () => {};
+
 const ContactForm = () => {
+  // The build draws the page once for both staging and production, as production.
+  const hostname = useSyncExternalStore(neverChanges, () => window.location.hostname, () => 'alpha2omega.nz');
+  const settings = getContactSettings(hostname);
   const recaptchaRef = useRef<ReCAPTCHA>(null);
   const [recaptcha, setRecaptcha] = useState<string | null>(null)
   const [messageLength, setMessageLength] = useState(0)
@@ -33,7 +38,7 @@ const ContactForm = () => {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    if (!recaptcha || submitting) {
+    if (!settings || !recaptcha || submitting) {
       return;
     }
 
@@ -51,7 +56,7 @@ const ContactForm = () => {
     setSubmitting(true);
     let response: Response | undefined;
     try {
-      response = await fetch(endpoint, {
+      response = await fetch(settings.apiUrl, {
         method: 'POST',
         mode: 'cors',
         cache: 'no-cache',
@@ -101,10 +106,10 @@ const ContactForm = () => {
         <label htmlFor="message" className="block text-lg mt-2">Message {required}</label>
         <textarea ref={messageRef} id="message" name="message" rows={3} className={`${inputClass} lg:w-96 w-80 max-w-full block`} onChange={(e) => setMessageLength(e.target.value.length)} maxLength={maxTextLength} aria-describedby="message-length" required></textarea>
         <div id="message-length" className="text-xs mb-1">Characters left: {maxTextLength - messageLength}</div>
-        <div className="grid grid-cols-[auto_auto] w-min mt-1">
-          <ReCAPTCHA ref={recaptchaRef} className="col-start-1 mr-0" sitekey="6Lc0jhwqAAAAABLh_I3tv2wqjqCIZMAVHu5_NPTZ" onChange={setRecaptcha} />
+        {settings ? <div className="grid grid-cols-[auto_auto] w-min mt-1">
+          <ReCAPTCHA ref={recaptchaRef} className="col-start-1 mr-0" sitekey={settings.recaptchaSiteKey} onChange={setRecaptcha} />
           <span className={`col-start-2 text-2xl text-red-600 text-left ${recaptcha ? "hidden" : ""} block`}>*</span>
-        </div>
+        </div> : <div className="my-2">This is a test copy of the website, so it can&apos;t send messages.</div>}
         <div role="alert" className="text-red-800 lg:w-96 w-80 max-w-full">{problem}</div>
         <button type="submit" className="clear-both border border-black bg-white px-2 py-1 rounded mt-1 hover:bg-yellow-50 disabled:bg-gray-300" disabled={!recaptcha || submitting}>{submitting ? "Sending..." : "Send"}</button>
       </form>

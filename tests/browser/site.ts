@@ -33,6 +33,8 @@ const recaptchaScript = `
   document.currentScript.addEventListener("load", () => window[ready]());
 `;
 
+// The contact form works only at the live address, so tests of it show the built site there.
+export const LIVE = "https://alpha2omega.nz";
 export const API = "https://api.alpha2omega.nz/contactus";
 
 // Every test starts with the outside world replaced. Nothing here can reach the real contact API or
@@ -48,8 +50,11 @@ export const test = base.extend<{ page: Page }>({
       }
     });
 
-    await page.route(url => url.origin !== baseURL, route => {
+    await page.route(url => url.origin !== baseURL, async route => {
       const url = new URL(route.request().url());
+      if (["alpha2omega.nz", "www.alpha2omega.nz", "staging.alpha2omega.nz"].includes(url.host)) {
+        return route.fulfill({ response: await route.fetch({ url: `${baseURL}${url.pathname}` }) });
+      }
       if (url.host === "fonts.googleapis.com") {
         return route.fulfill({ contentType: "text/css", body: fontCss });
       }

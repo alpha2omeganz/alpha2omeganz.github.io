@@ -19,11 +19,22 @@ This is the website alpha2omega.nz, built with React and [Vite](https://vite.dev
 
 To add a page, add it to that list, to the two menus (`src/components/header.tsx` and `src/routes/mobile-routes.ts`) and to `tests/pages.ts`. Then run `npm run test:browser:update` to make its approved pictures.
 
-## Publishing
+## Staging and production
 
-A push to `main` runs every test. If they all pass, the site that was tested is published to the `gh-pages` branch, which is the live site. If one fails, nothing is published. Pull requests run the same tests and publish nothing.
+A push to `main` runs every test. If they all pass, the site that was tested goes to staging.alpha2omega.nz. It goes to alpha2omega.nz once that is approved on GitHub. If a test fails, nothing is published. Pull requests run the same tests and publish nothing.
 
-`npm run deploy` builds and publishes from your own computer, without the tests.
+| | Staging | Production |
+| --- | --- | --- |
+| Published to | the repository named in the `staging` environment's `DEPLOY_REPO` | this repository's `gh-pages` branch |
+| Contact form | can't send messages, because staging has no API yet | `api.alpha2omega.nz` |
+| Book downloads | the live books | the live books |
+| Search engines | asked by `robots.txt` to stay away | let in |
+
+Both get the same build. The site looks at its own address to choose what the contact form uses, in `src/utilities/get-settings.ts`. On your own computer it behaves as staging does.
+
+On GitHub, the `staging` environment needs the variables `DEPLOY_REPO` and `DEPLOY_URL` and the secret `DEPLOY_PAT`, a token that can write to that repository. When the token expires, releases stop at staging until `DEPLOY_PAT` is replaced. The `production` environment needs a required reviewer. Without one, production doesn't wait for approval.
+
+`npm run deploy` builds and publishes to production from your own computer, without the tests, staging or approval.
 
 ## Tests
 

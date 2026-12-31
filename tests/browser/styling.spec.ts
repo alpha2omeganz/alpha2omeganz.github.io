@@ -2,7 +2,7 @@
 // To approve an intended change, run `npm run test:browser:update` and commit the new pictures.
 import { Page } from "@playwright/test";
 import { pages } from "../pages";
-import { API, expect, fillInMessage, test } from "./site";
+import { API, expect, fillInMessage, LIVE, test } from "./site";
 
 // The book cover behind the pages on a desktop has a fine leather texture, which makes every picture about 1 MB.
 // The home page is compared with the real cover, and the others with a plain one of the same shape.
@@ -30,7 +30,7 @@ for (const { name, path, text } of pages.filter(({ name }) => name !== "contact"
 }
 
 test("filled in contact form", async ({ page }) => {
-  await open(page, "/contact", "Email Address");
+  await open(page, `${LIVE}/contact`, "Email Address");
   await expect(page.getByRole("button", { name: "I'm not a robot" })).toBeVisible();
   await fillInMessage(page);
   await page.locator("textarea").blur();
@@ -39,7 +39,7 @@ test("filled in contact form", async ({ page }) => {
 
 test("contact form when the message wasn't sent", async ({ page }) => {
   await page.route(API, route => route.fulfill({ status: 500 }));
-  await open(page, "/contact", "Email Address");
+  await open(page, `${LIVE}/contact`, "Email Address");
   await fillInMessage(page);
   await page.getByRole("button", { name: "I'm not a robot" }).click();
   await page.getByRole("button", { name: "Send" }).click();
